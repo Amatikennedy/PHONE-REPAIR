@@ -9,6 +9,7 @@ const phoneNumber = '256795887245'
 const phoneLabel = '0795 887 245'
 const email = 'amatikphonerepair@gmail.com'
 const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent("Hello AMATI:K! I'd like to ask about a phone repair.")}`
+const branchLocations = ['Koboko', 'Yumbe', 'Masaka', 'Wakiso', 'Luweero', 'Kawempe']
 
 type Page = 'home' | 'brands' | 'about' | 'contact' | 'book-repair'
 const pages: { id: Page; title: string }[] = [
@@ -59,7 +60,7 @@ function App() {
     <>
       <div className="topbar">
         <div className="topbar-inner">
-          <a className="top-item location" href="https://maps.google.com/?q=Kampala+Uganda"><MapPin size={17} /> Kampala, Uganda</a>
+          <a className="top-item location" href="https://maps.google.com/?q=Arua+Uganda"><MapPin size={17} /> Arua, Uganda</a>
           <span className="top-divider" />
           <a className="top-item" href={`tel:+${phoneNumber}`}><Phone size={16} /> {phoneLabel}</a>
           <span className="top-divider" />
@@ -99,9 +100,9 @@ function HomePage() {
     <section className="hero">
       <div className="hero-glow" />
       <div className="hero-content">
-        <div className="eyebrow"><span /> KAMPALA'S PHONE REPAIR SPECIALIST</div>
+        <div className="eyebrow"><span /> ARUA'S PHONE REPAIR SPECIALIST</div>
         <h1>Broken phone?<br /><span>We’ll make it</span><br />good as new.</h1>
-        <p className="hero-description">Screen cracked? Battery giving up? Get expert, dependable repairs for your phone, right here in Kampala.</p>
+        <p className="hero-description">Screen cracked? Battery giving up? Get expert, dependable repairs in Arua and at our branches across Uganda.</p>
         <div className="hero-actions">
           <a className="button button-yellow" href="#/book-repair"><MessageCircle size={19} /> Book your repair <ArrowRight size={17} /></a>
           <a className="button button-outline" href={`tel:+${phoneNumber}`}><Phone size={17} /> Call {phoneLabel}</a>
@@ -109,7 +110,7 @@ function HomePage() {
         <div className="hero-points"><span><Check size={16} /> All major brands</span><span><Check size={16} /> Friendly local service</span></div>
       </div>
       <PhoneIllustration />
-      <div className="hero-index"><span>01</span><i /> KAMPALA · UGANDA</div>
+      <div className="hero-index"><span>01</span><i /> ARUA · UGANDA</div>
     </section>
 
     <section className="trust-strip" aria-label="What you can expect">
@@ -120,7 +121,7 @@ function HomePage() {
       <div className="section-heading"><div><span className="section-kicker">CARE FOR YOUR DEVICE</span><h2>Let’s get your phone <span>fixed.</span></h2></div><a href="#/book-repair" className="text-link">Book a repair <ArrowRight size={17} /></a></div>
       <ServiceGrid />
     </section>
-    <section className="home-cta"><span className="section-kicker">NEED A HAND WITH YOUR PHONE?</span><h2>We’re right here in Kampala.</h2><a className="button button-yellow" href="#/contact">Get in touch <ArrowRight size={17} /></a></section>
+    <section className="home-cta"><span className="section-kicker">NEED A HAND WITH YOUR PHONE?</span><h2>Serving Arua and six branches across Uganda.</h2><a className="button button-yellow" href="#/contact">Find a branch <ArrowRight size={17} /></a></section>
   </>
 }
 
@@ -154,10 +155,10 @@ function BrandsPage() {
 }
 
 function AboutPage() {
-  return <PageShell kicker="A FRIENDLY REPAIR PARTNER" title={<>Good service.<br /><span>Good as new.</span></>} subtitle="Your phone matters. We’re here in Kampala to make getting it repaired straightforward.">
+  return <PageShell kicker="A FRIENDLY REPAIR PARTNER" title={<>Good service.<br /><span>Good as new.</span></>} subtitle="Your phone matters. Based in Arua, we make getting it repaired straightforward, with branches across Uganda.">
     <div className="about-page-grid">
-      <div className="about-symbol"><div className="symbol-circle"><Smartphone size={50} /><span><Wrench size={23} /></span></div><div className="symbol-label">LOCAL EXPERTS<br />KAMPALA, UGANDA</div></div>
-      <div className="about-page-copy"><h2>Here to help you get connected again.</h2><p>At AMATI:K Phone Repair, we know how much you depend on your phone every day. We offer friendly support from your first message and help you figure out the best next step for your device.</p><div className="about-facts"><span><Check size={16} /> Clear, helpful advice</span><span><Check size={16} /> Support for all major brands</span><span><Check size={16} /> Local Kampala service</span></div></div>
+      <div className="about-symbol"><div className="symbol-circle"><Smartphone size={50} /><span><Wrench size={23} /></span></div><div className="symbol-label">MAIN LOCATION<br />ARUA, UGANDA</div></div>
+      <div className="about-page-copy"><h2>Here to help you get connected again.</h2><p>At AMATI:K Phone Repair, we know how much you depend on your phone every day. We offer friendly support from your first message and help you figure out the best next step for your device.</p><div className="about-facts"><span><Check size={16} /> Clear, helpful advice</span><span><Check size={16} /> Support for all major brands</span><span><Check size={16} /> Main location in Arua</span></div></div>
     </div>
     <div className="values-grid">{values.map(({ icon: Icon, title }) => <div className="value-card" key={title}><Icon size={25} /><strong>{title}</strong></div>)}</div>
     <div className="page-callout"><Clock3 size={25} /><p>Have a question about a repair? <strong>We’re just a message away.</strong></p><a className="button button-yellow" href="#/contact">Contact us <ArrowRight size={17} /></a></div>
@@ -169,8 +170,9 @@ function ContactPage() {
     <div className="contact-page-grid">
       <a className="contact-detail-card" href={`tel:+${phoneNumber}`}><span className="contact-detail-icon"><Phone size={24} /></span><span className="contact-card-kicker">CALL US</span><strong>{phoneLabel}</strong><small>Tap to call AMATI:K</small><ArrowRight className="contact-card-arrow" size={18} /></a>
       <a className="contact-detail-card" href={`mailto:${email}`}><span className="contact-detail-icon"><Mail size={24} /></span><span className="contact-card-kicker">EMAIL US</span><strong>{email}</strong><small>Send us your repair question</small><ArrowRight className="contact-card-arrow" size={18} /></a>
-      <a className="contact-detail-card" href="https://maps.google.com/?q=Kampala+Uganda" target="_blank" rel="noreferrer"><span className="contact-detail-icon"><MapPin size={24} /></span><span className="contact-card-kicker">FIND US</span><strong>Kampala, Uganda</strong><small>Open the map for directions</small><ArrowRight className="contact-card-arrow" size={18} /></a>
+      <a className="contact-detail-card" href="https://maps.google.com/?q=Arua+Uganda" target="_blank" rel="noreferrer"><span className="contact-detail-icon"><MapPin size={24} /></span><span className="contact-card-kicker">MAIN LOCATION</span><strong>Arua, Uganda</strong><small>Open the map for directions</small><ArrowRight className="contact-card-arrow" size={18} /></a>
     </div>
+    <section className="branches-panel" aria-labelledby="branches-title"><div><span className="section-kicker">OUR LOCATIONS</span><h2 id="branches-title">Visit one of our branches</h2><p>AMATI:K Phone Repair serves customers from Arua and these branch locations.</p></div><div className="branch-list"><span className="branch-chip branch-main"><MapPin size={15} /> Arua <small>Main</small></span>{branchLocations.map((location) => <span className="branch-chip" key={location}><MapPin size={15} /> {location}</span>)}</div></section>
     <div className="contact-whatsapp"><div><span className="section-kicker">THE QUICK WAY TO REACH US</span><h2>Message us on WhatsApp.</h2><p>Share your phone brand and what needs fixing. We’ll be glad to help.</p></div><a className="button button-yellow" href={whatsappLink} target="_blank" rel="noreferrer"><MessageCircle size={19} /> Chat on WhatsApp</a></div>
   </PageShell>
 }
@@ -215,7 +217,7 @@ function BookRepairPage() {
 }
 
 function Footer() {
-  return <footer className="footer"><a className="brand footer-brand" href="#/home"><span className="brand-mark"><Smartphone size={30} /><Wrench size={16} className="brand-wrench" /></span><span className="brand-name"><strong>AMATI<span>:K</span></strong><small>PHONE REPAIR</small></span></a><span className="footer-copy">A little care goes a long way. <b>Kampala, Uganda</b></span><a href={`mailto:${email}`} className="footer-email"><Mail size={15} /> {email}</a></footer>
+  return <footer className="footer"><a className="brand footer-brand" href="#/home"><span className="brand-mark"><Smartphone size={30} /><Wrench size={16} className="brand-wrench" /></span><span className="brand-name"><strong>AMATI<span>:K</span></strong><small>PHONE REPAIR</small></span></a><span className="footer-copy">A little care goes a long way. <b>Arua, Uganda</b></span><a href={`mailto:${email}`} className="footer-email"><Mail size={15} /> {email}</a></footer>
 }
 
 export default App
